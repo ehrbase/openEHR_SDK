@@ -119,12 +119,11 @@ public final class OpenEhrTemporal implements Temporal {
         int month = fields[1];
         int dayOfMonth = fields[2];
         if (dayOfMonth > 28) {
-            int dom =
-                    switch (month) {
-                        case 2 -> (IsoChronology.INSTANCE.isLeapYear(year) ? 29 : 28);
-                        case 4, 6, 9, 11 -> 30;
-                        default -> 31;
-                    };
+            int dom = switch (month) {
+                case 2 -> (IsoChronology.INSTANCE.isLeapYear(year) ? 29 : 28);
+                case 4, 6, 9, 11 -> 30;
+                default -> 31;
+            };
             if (dayOfMonth > dom) {
                 if (dayOfMonth == 29) {
                     throw new DateTimeException("Invalid date 'February 29' as '" + year + "' is not a leap year");

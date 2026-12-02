@@ -247,7 +247,7 @@
                             <on>@format:on</on>
                         </toggleOffOn>
                         <palantirJavaFormat>
-                            <version>2.89.0</version>
+                            <version>${palantir-format.version}</version>
                         </palantirJavaFormat>
                         <licenseHeader>
                             <file>${license-header.dir}/license-header</file>

@@ -69,13 +69,12 @@ public class DvDurationValidator implements ConstraintValidator<DvDuration> {
     private ConstraintViolation validate(
             WebTemplateNode node, PeriodDuration duration, WebTemplateComparisonSymbol symbol, TemporalAmount range) {
         int durationCmp = new DvDuration(duration).compareTo(new DvDuration(range));
-        boolean valid =
-                switch (symbol) {
-                    case GT_EQ -> durationCmp >= 0;
-                    case GT -> durationCmp > 0;
-                    case LT_EQ -> durationCmp <= 0;
-                    case LT -> durationCmp < 0;
-                };
+        boolean valid = switch (symbol) {
+            case GT_EQ -> durationCmp >= 0;
+            case GT -> durationCmp > 0;
+            case LT_EQ -> durationCmp <= 0;
+            case LT -> durationCmp < 0;
+        };
 
         if (valid) {
             return null;
