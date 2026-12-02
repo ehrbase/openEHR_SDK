@@ -38,7 +38,7 @@ import org.apache.commons.lang3.ArrayUtils;
  */
 public final class OpenEhrTemporal implements Temporal {
 
-    static final ChronoField[] CHRONO_FIELDS = new ChronoField[] {
+    static final ChronoField[] CHRONO_FIELDS = {
         ChronoField.YEAR,
         ChronoField.MONTH_OF_YEAR,
         ChronoField.DAY_OF_MONTH,
