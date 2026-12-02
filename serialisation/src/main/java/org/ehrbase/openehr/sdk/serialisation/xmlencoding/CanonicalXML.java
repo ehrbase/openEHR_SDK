@@ -29,12 +29,12 @@ import java.io.StringWriter;
 import java.util.Optional;
 import java.util.Set;
 import javax.xml.XMLConstants;
-import javax.xml.bind.JAXBElement;
-import javax.xml.bind.JAXBException;
-import javax.xml.bind.Marshaller;
-import javax.xml.bind.Unmarshaller;
-import javax.xml.bind.UnmarshallerHandler;
-import javax.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.JAXBElement;
+import jakarta.xml.bind.JAXBException;
+import jakarta.xml.bind.Marshaller;
+import jakarta.xml.bind.Unmarshaller;
+import jakarta.xml.bind.UnmarshallerHandler;
+import jakarta.xml.bind.annotation.XmlRootElement;
 import javax.xml.namespace.QName;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
@@ -70,6 +70,9 @@ import org.xml.sax.helpers.XMLFilterImpl;
 public class CanonicalXML implements RMDataFormat {
 
     public static final CanonicalXML DEFAULT_INSTANCE = new CanonicalXML();
+    public static final DateTimeXmlAdapter DATE_TIME_XML_ADAPTER = new SdkDateTimeXmlAdapter();
+    public static final DateXmlAdapter DATE_XML_ADAPTER = new SdkDateXmlAdapter();
+    public static final TimeXmlAdapter TIME_XML_ADAPTER = new SdkTimeXmlAdapter();
 
     // should be http://schemas.openehr.org/v1 but this does not work with archie.
     private static final String NAMESPACE = "";
@@ -182,9 +185,9 @@ public class CanonicalXML implements RMDataFormat {
 
         Marshaller marshaller = JAXBUtil.getArchieJAXBContext().createMarshaller();
 
-        marshaller.setAdapter(DateTimeXmlAdapter.class, new SdkDateTimeXmlAdapter());
-        marshaller.setAdapter(DateXmlAdapter.class, new SdkDateXmlAdapter());
-        marshaller.setAdapter(TimeXmlAdapter.class, new SdkTimeXmlAdapter());
+        marshaller.setAdapter(DateTimeXmlAdapter.class, DATE_TIME_XML_ADAPTER);
+        marshaller.setAdapter(DateXmlAdapter.class, DATE_XML_ADAPTER);
+        marshaller.setAdapter(TimeXmlAdapter.class, TIME_XML_ADAPTER);
 
         marshaller.setProperty(Marshaller.JAXB_FRAGMENT, !options.contains(MarshalOption.XML_HEADERS));
         marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, options.contains(MarshalOption.PRETTY_PRINT));
@@ -194,9 +197,9 @@ public class CanonicalXML implements RMDataFormat {
 
     private Unmarshaller createUnmarshaller() throws JAXBException {
         Unmarshaller unmarshaller = JAXBUtil.getArchieJAXBContext().createUnmarshaller();
-        unmarshaller.setAdapter(DateTimeXmlAdapter.class, new SdkDateTimeXmlAdapter());
-        unmarshaller.setAdapter(DateXmlAdapter.class, new SdkDateXmlAdapter());
-        unmarshaller.setAdapter(TimeXmlAdapter.class, new SdkTimeXmlAdapter());
+        unmarshaller.setAdapter(DateTimeXmlAdapter.class, DATE_TIME_XML_ADAPTER);
+        unmarshaller.setAdapter(DateXmlAdapter.class, DATE_XML_ADAPTER);
+        unmarshaller.setAdapter(TimeXmlAdapter.class, TIME_XML_ADAPTER);
         return unmarshaller;
     }
 

@@ -17,13 +17,13 @@
  */
 package org.ehrbase.openehr.sdk.serialisation.dto;
 
-import com.nedap.archie.creation.RMObjectCreator;
 import com.nedap.archie.rm.RMObject;
 import com.nedap.archie.rm.composition.Activity;
 import com.nedap.archie.rm.datatypes.CodePhrase;
 import com.nedap.archie.rm.datavalues.DvCodedText;
 import com.nedap.archie.rm.support.identification.TerminologyId;
 import com.nedap.archie.rminfo.ArchieRMInfoLookup;
+import com.nedap.archie.rminfo.AttributeAccessor;
 import com.nedap.archie.rminfo.RMAttributeInfo;
 import java.beans.IntrospectionException;
 import java.beans.PropertyDescriptor;
@@ -57,7 +57,7 @@ public class DtoToCompositionWalker extends ToCompositionWalker<Map<AqlPath, Obj
 
     public static final ArchieRMInfoLookup ARCHIE_RM_INFO_LOOKUP = ArchieRMInfoLookup.getInstance();
 
-    private static final RMObjectCreator RM_OBJECT_CREATOR = new RMObjectCreator(ARCHIE_RM_INFO_LOOKUP);
+    private static final AttributeAccessor RM_ATTRIBUTE_ACCESSOR = new AttributeAccessor(ARCHIE_RM_INFO_LOOKUP);
 
     private static final PathMatcher PATH_MATCHER = new PathMatcher();
     public static final AqlPath.AqlNode ACTION_ARCHETYPE_ID =
@@ -247,12 +247,12 @@ public class DtoToCompositionWalker extends ToCompositionWalker<Map<AqlPath, Obj
             dvCodedText.setValue(valueSet.getValue());
             dvCodedText.setDefiningCode(
                     new CodePhrase(new TerminologyId(valueSet.getTerminologyId()), valueSet.getCode()));
-            RM_OBJECT_CREATOR.set(parent, childName, Collections.singletonList(dvCodedText));
+            RM_ATTRIBUTE_ACCESSOR.setValue(parent, childName, Collections.singletonList(dvCodedText));
 
         } else if (EnumValueSet.class.isAssignableFrom(value.getClass())) {
             EnumValueSet valueSet = (EnumValueSet) value;
             CodePhrase codePhrase = new CodePhrase(new TerminologyId(valueSet.getTerminologyId()), valueSet.getCode());
-            RM_OBJECT_CREATOR.set(parent, childName, Collections.singletonList(codePhrase));
+            RM_ATTRIBUTE_ACCESSOR.setValue(parent, childName, Collections.singletonList(codePhrase));
 
         } else {
             RMAttributeInfo attributeInfo = ARCHIE_RM_INFO_LOOKUP.getAttributeInfo(parent.getClass(), childName);
@@ -268,8 +268,7 @@ public class DtoToCompositionWalker extends ToCompositionWalker<Map<AqlPath, Obj
                         logger.warn(e.getMessage(), e);
                     }
                 }
-                RM_OBJECT_CREATOR.addElementToListOrSetSingleValues(
-                        parent, childName, Collections.singletonList(value));
+                RM_ATTRIBUTE_ACCESSOR.addOrSetValue(parent, childName, Collections.singletonList(value));
 
             } else {
                 logger.warn("Unhandled child {} in {}", childName, parent);

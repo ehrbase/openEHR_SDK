@@ -18,7 +18,7 @@
 package org.ehrbase.openehr.sdk.response.dto;
 
 import java.util.List;
-import javax.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
 
 /**
  * Error according to: https://specifications.openehr.org/releases/ITS-REST/latest/ehr.html#design-considerations-http-status-codes

@@ -157,7 +157,19 @@
                   "archetype_node_id": "at0004",
                   "value": {
                     "_type": "DV_TEXT",
-                    "value": "At,ffwkm.xsuDu,LNtqXEQJzxNMXTjyKVzQojaNTidAxLLZRbWWoGnfOIMUM.XxakRgJxExjtjBPirOxu,nUnPdIegLQbhNDKNRqGbFuvXrXYuNPXwnELoIsYMKgFEWHnR.XSBuESAamCrjJMssGgI.QOOyzatFlaXbiVaUBxzSdkOscZza,IumnYWoxwekcSAYSJiILhmKEOUWdoElCavaQPNNpGcxHEGASUMSAkFuu jZdWcysffi.QLeVONn"
+                    "value": "At,ffwkm.xsuDu,LNtqXEQJzxNMXTjyKVzQojaNTidAxLLZRbWWoGnfOIMUM.XxakRgJxExjtjBPirOxu,nUnPdIegLQbhNDKNRqGbFuvXrXYuNPXwnELoIsYMKgFEWHnR.XSBuESAamCrjJMssGgI.QOOyzatFlaXbiVaUBxzSdkOscZza,IumnYWoxwekcSAYSJiILhmKEOUWdoElCavaQPNNpGcxHEGASUMSAkFuu jZdWcysffi.QLeVONn",
+                    "mappings" : [ {
+                      "_type" : "TERM_MAPPING",
+                      "match" : "=",
+                      "target" : {
+                        "_type" : "CODE_PHRASE",
+                        "terminology_id" : {
+                          "_type" : "TERMINOLOGY_ID",
+                          "value" : "SNOMED-CT"
+                        },
+                        "code_string" : "21794005"
+                      }
+                    } ]
                   }
                 },
                 {

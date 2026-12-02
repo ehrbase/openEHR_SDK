@@ -39,6 +39,7 @@ import com.nedap.archie.rm.support.identification.ArchetypeID;
 import com.nedap.archie.rm.support.identification.HierObjectId;
 import com.nedap.archie.rm.support.identification.TerminologyId;
 import com.nedap.archie.rminfo.ArchieRMInfoLookup;
+import com.nedap.archie.rminfo.AttributeAccessor;
 import com.nedap.archie.rminfo.RMAttributeInfo;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collection;
@@ -46,6 +47,7 @@ import java.util.Collections;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import org.apache.commons.lang3.ClassUtils;
 import org.ehrbase.openehr.sdk.util.exception.SdkException;
 import org.ehrbase.openehr.sdk.util.rmconstants.RmConstants;
 import org.ehrbase.openehr.sdk.webtemplate.model.WebTemplate;
@@ -54,8 +56,34 @@ import org.ehrbase.openehr.sdk.webtemplate.model.WebTemplateNode;
 public class WebTemplateSkeletonBuilder {
 
     private static final ArchieRMInfoLookup ARCHIE_RM_INFO_LOOKUP = ArchieRMInfoLookup.getInstance();
-
     private static final RMObjectCreator RM_OBJECT_CREATOR = new RMObjectCreator(ARCHIE_RM_INFO_LOOKUP);
+    private static final AttributeAccessor RM_ATTRIBUTE_ACCESSOR = new AttributeAccessor(ARCHIE_RM_INFO_LOOKUP){
+
+        /**
+         * This is a workaround for a bug in AttributeAccessor::validateType
+         *
+         * @param object        Object to set the attribute value of
+         * @param attributeName Name of the attribute of the object
+         * @param value         Value(s) to set, or null to remove the value
+         * @throws IllegalArgumentException
+         */
+        @Override
+        public void setValue(final Object object, final String attributeName, final Object value) throws IllegalArgumentException {
+            RMAttributeInfo attributeInfo = ARCHIE_RM_INFO_LOOKUP.getAttributeInfo(object.getClass(), attributeName);
+            if(attributeInfo.getType().isPrimitive()){
+                try {
+                    attributeInfo.getSetMethod().invoke(object, ((Collection) value).iterator().next());
+                } catch (IllegalAccessException | InvocationTargetException e) {
+                    throw new RuntimeException(
+                            "Error setting value on attribute " + attributeName + " of object " + object.getClass().getSimpleName(),
+                            e
+                    );
+                }
+            }else {
+                super.setValue(object, attributeName, value);
+            }
+        }
+    };
 
     private WebTemplateSkeletonBuilder() {
         // NOP
@@ -169,7 +197,7 @@ public class WebTemplateSkeletonBuilder {
                 .getLastNode()
                 .getName();
 
-        RM_OBJECT_CREATOR.addElementToListOrSetSingleValues(
+        RM_ATTRIBUTE_ACCESSOR.addOrSetValue(
                 parentObject, attributeName, Collections.singletonList(childObject));
     }
 

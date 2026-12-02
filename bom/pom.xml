@@ -41,7 +41,7 @@
         <sdkSubmoduleBuild>false</sdkSubmoduleBuild>
 
         <antlr4.version>4.13.2</antlr4.version>
-        <archie.version>3.13.0</archie.version>
+        <archie.version>4.1.0</archie.version>
         <assertj.version>3.27.7</assertj.version>
         <classgraph.version>4.8.184</classgraph.version>
         <commons-cli.version>1.11.0</commons-cli.version>
@@ -51,11 +51,10 @@
         <commons-text.version>1.15.0</commons-text.version>
         <httpclient.version>4.5.14</httpclient.version>
         <guava.version>33.6.0-jre</guava.version>
-        <jackson-bom.version>2.19.4</jackson-bom.version>
+        <jackson-bom.version>2.23.0</jackson-bom.version>
         <javapoet.version>1.13.0</javapoet.version>
         <javax-annotation.version>1.3.2</javax-annotation.version>
         <javax-cache.version>1.1.1</javax-cache.version>
-        <javax-jaxb.version>2.3.1</javax-jaxb.version>
         <jsonassert.version>2.0-rc1</jsonassert.version>
         <junit.version>5.14.4</junit.version>
         <mockito.version>5.23.0</mockito.version>
@@ -177,6 +176,11 @@
             </dependency>
             <dependency>
                 <groupId>com.nedap.healthcare.archie</groupId>
+                <artifactId>openehr-terminology</artifactId>
+                <version>${archie.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.nedap.healthcare.archie</groupId>
                 <artifactId>test-rm</artifactId>
                 <version>${archie.version}</version>
             </dependency>
@@ -224,11 +228,6 @@
                 <groupId>javax.cache</groupId>
                 <artifactId>cache-api</artifactId>
                 <version>${javax-cache.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>javax.xml.bind</groupId>
-                <artifactId>jaxb-api</artifactId>
-                <version>${javax-jaxb.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.antlr</groupId>

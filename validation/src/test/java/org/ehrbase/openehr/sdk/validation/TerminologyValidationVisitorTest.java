@@ -32,7 +32,7 @@ import com.nedap.archie.rm.support.identification.PartyRef;
 import com.nedap.archie.xml.JAXBUtil;
 import java.io.IOException;
 import java.io.InputStream;
-import javax.xml.bind.Unmarshaller;
+import jakarta.xml.bind.Unmarshaller;
 import org.apache.commons.io.IOUtils;
 import org.ehrbase.openehr.sdk.serialisation.jsonencoding.ArchieObjectMapperProvider;
 import org.ehrbase.openehr.sdk.test_data.composition.CompositionTestDataCanonicalXML;

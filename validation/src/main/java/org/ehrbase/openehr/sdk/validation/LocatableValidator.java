@@ -28,7 +28,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.ehrbase.openehr.sdk.validation.terminology.ExternalTerminologyValidation;
-import org.ehrbase.openehr.sdk.validation.webtemplate.FastRMObjectValidator;
 import org.ehrbase.openehr.sdk.validation.webtemplate.ValidationWalker;
 import org.ehrbase.openehr.sdk.webtemplate.model.WebTemplate;
 import org.jspecify.annotations.NonNull;
@@ -82,7 +81,7 @@ public class LocatableValidator {
 
         if (archetypeProvider != null) {
             rmObjectValidator =
-                    new FastRMObjectValidator(ArchieRMInfoLookup.getInstance(), archetypeProvider, validationCfg);
+                    new RMObjectValidator(ArchieRMInfoLookup.getInstance(), archetypeProvider, validationCfg);
         } else {
             rmObjectValidator = new ArchetypeNeglectingRMObjectValidator(
                     ArchieRMInfoLookup.getInstance(), archetypeId -> null, validationCfg);
