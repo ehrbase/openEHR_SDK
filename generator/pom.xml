@@ -31,10 +31,6 @@
     <artifactId>generator</artifactId>
     <name>openEHR SDK ${project.artifactId}</name>
 
-    <properties>
-        <license-header.dir>../</license-header.dir>
-    </properties>
-
     <build>
         <plugins>
             <plugin>

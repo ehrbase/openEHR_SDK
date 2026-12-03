@@ -15,7 +15,6 @@
 
     <properties>
         <maven.plugin.skipErrorNoDescriptorsFound>true</maven.plugin.skipErrorNoDescriptorsFound>
-        <license-header.dir>../</license-header.dir>
     </properties>
 
     <dependencies>
