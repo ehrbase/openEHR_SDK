@@ -31,10 +31,6 @@
     <artifactId>util</artifactId>
     <name>openEHR SDK ${project.artifactId}</name>
 
-    <properties>
-        <license-header.dir>../</license-header.dir>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>io.github.classgraph</groupId>
