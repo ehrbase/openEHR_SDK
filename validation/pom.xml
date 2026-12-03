@@ -30,10 +30,6 @@
     <artifactId>validation</artifactId>
     <name>openEHR SDK ${project.artifactId}</name>
 
-    <properties>
-        <license-header.dir>../</license-header.dir>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>org.ehrbase.openehr.sdk</groupId>
