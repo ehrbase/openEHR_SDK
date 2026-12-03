@@ -133,24 +133,23 @@ class ExampleGeneratorConfigTest {
         node.setRmType(rmType);
         node.getInputs().add(input);
 
-        Object value =
-                switch (rmType) {
-                    case "DV_DATE" -> {
-                        DvDate dvDate = new DvDate();
-                        ExampleGeneratorConfig.Handlers.handleDvDate(dvDate, node);
-                        yield dvDate.getValue();
-                    }
-                    case "DV_DATE_TIME" -> {
-                        DvDateTime dvDateTime = new DvDateTime();
-                        ExampleGeneratorConfig.Handlers.handleDvDateTime(dvDateTime, node);
-                        yield dvDateTime.getValue();
-                    }
-                    default -> {
-                        DvTime dvTime = new DvTime();
-                        ExampleGeneratorConfig.Handlers.handleDvTime(dvTime, node);
-                        yield dvTime.getValue();
-                    }
-                };
+        Object value = switch (rmType) {
+            case "DV_DATE" -> {
+                DvDate dvDate = new DvDate();
+                ExampleGeneratorConfig.Handlers.handleDvDate(dvDate, node);
+                yield dvDate.getValue();
+            }
+            case "DV_DATE_TIME" -> {
+                DvDateTime dvDateTime = new DvDateTime();
+                ExampleGeneratorConfig.Handlers.handleDvDateTime(dvDateTime, node);
+                yield dvDateTime.getValue();
+            }
+            default -> {
+                DvTime dvTime = new DvTime();
+                ExampleGeneratorConfig.Handlers.handleDvTime(dvTime, node);
+                yield dvTime.getValue();
+            }
+        };
 
         assertThat(value).hasToString(expected);
     }

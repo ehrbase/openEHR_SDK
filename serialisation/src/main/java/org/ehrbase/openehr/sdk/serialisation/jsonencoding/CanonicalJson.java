@@ -131,7 +131,7 @@ public class CanonicalJson implements RMDataFormat {
     }
 
     /**
-     * @deprecated Use RMDataFormat.canonicalJson()
+     * @deprecated Use RMDataFormat.canonicalJSON()
      */
     @Deprecated
     public CanonicalJson() {}
@@ -260,8 +260,8 @@ public class CanonicalJson implements RMDataFormat {
     // Test, inner class copied from com.nedap.archie.json.OpenEHRTypeNaming
     public static class CJOpenEHRTypeNaming extends ClassNameIdResolver {
 
-        private ModelInfoLookup rmInfoLookup = ArchieRMInfoLookup.getInstance();
-        private ModelInfoLookup aomInfoLookup = ArchieAOMInfoLookup.getInstance();
+        private static final ModelInfoLookup RM_INFO_LOOKUP = ArchieRMInfoLookup.getInstance();
+        private static final ModelInfoLookup AOM_INFO_LOOKUP = ArchieAOMInfoLookup.getInstance();
 
         public CJOpenEHRTypeNaming() {
             super(TypeFactory.defaultInstance().constructType(OpenEHRBase.class), TypeFactory.defaultInstance());
@@ -275,16 +275,16 @@ public class CanonicalJson implements RMDataFormat {
         @Override
         public String idFromValue(Object value) {
 
-            RMTypeInfo typeInfo = rmInfoLookup.getTypeInfo(value.getClass());
+            RMTypeInfo typeInfo = RM_INFO_LOOKUP.getTypeInfo(value.getClass());
             if (typeInfo == null) {
-                typeInfo = aomInfoLookup.getTypeInfo(value.getClass());
+                typeInfo = AOM_INFO_LOOKUP.getTypeInfo(value.getClass());
             }
             if (typeInfo != null) {
                 // this case is faster and should always work. If for some reason it does not, the case
                 // below works fine instead.
                 return typeInfo.getRmName();
             } else {
-                return rmInfoLookup.getNamingStrategy().getTypeName(value.getClass());
+                return RM_INFO_LOOKUP.getNamingStrategy().getTypeName(value.getClass());
             }
         }
 
@@ -295,10 +295,10 @@ public class CanonicalJson implements RMDataFormat {
 
         @Override
         protected JavaType _typeFromId(String typeName, DatabindContext ctxt) throws IOException {
-            Class result = rmInfoLookup.getClass(typeName);
+            Class result = RM_INFO_LOOKUP.getClass(typeName);
             if (result == null) {
                 // AOM class?
-                result = aomInfoLookup.getClass(typeName);
+                result = AOM_INFO_LOOKUP.getClass(typeName);
             }
             if (result != null) {
                 TypeFactory typeFactory = (ctxt == null) ? _typeFactory : ctxt.getTypeFactory();
