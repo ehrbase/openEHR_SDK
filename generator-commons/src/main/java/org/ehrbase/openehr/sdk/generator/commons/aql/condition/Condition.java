@@ -23,6 +23,7 @@ import org.ehrbase.openehr.sdk.generator.commons.aql.containment.Containment;
 import org.ehrbase.openehr.sdk.generator.commons.aql.field.SelectAqlField;
 import org.ehrbase.openehr.sdk.generator.commons.aql.parameter.Parameter;
 
+@SuppressWarnings("java:S1221") // equal(...) belongs to the condition builder API, next to notEqual(...)
 public interface Condition {
 
     default Condition and(Condition condition) {
