@@ -17,7 +17,15 @@
  */
 package org.ehrbase.openehr.sdk.validation.webtemplate;
 
+import com.nedap.archie.aom.CAttribute;
+import com.nedap.archie.aom.CComplexObject;
+import com.nedap.archie.aom.OperationalTemplate;
 import com.nedap.archie.rm.datavalues.quantity.DvQuantity;
+import com.nedap.archie.rminfo.ArchieRMInfoLookup;
+import com.nedap.archie.rmobjectvalidator.RMObjectValidationMessage;
+import com.nedap.archie.rmobjectvalidator.RMObjectValidator;
+import com.nedap.archie.rmobjectvalidator.ValidationConfiguration;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import org.ehrbase.openehr.sdk.validation.ConstraintViolation;
@@ -33,6 +41,15 @@ import org.ehrbase.openehr.sdk.webtemplate.model.WebTemplateNode;
  */
 @SuppressWarnings("unused")
 public class DvQuantityValidator implements ConstraintValidator<DvQuantity> {
+
+    private static final ThreadLocal<RMObjectValidator> RM_VALIDATOR =
+            ThreadLocal.withInitial(() -> new RMObjectValidator(
+                    ArchieRMInfoLookup.getInstance(),
+                    s -> null,
+                    new ValidationConfiguration.Builder()
+                            .validateInvariants(false)
+                            .failOnUnknownTerminologyId(false)
+                            .build()));
 
     private static final PrimitiveConstraintMapper CONSTRAINT_MAPPER = new PrimitiveConstraintMapper();
 
@@ -50,17 +67,53 @@ public class DvQuantityValidator implements ConstraintValidator<DvQuantity> {
     @Override
     public List<ConstraintViolation> validate(DvQuantity quantity, WebTemplateNode node) {
 
-        return ConstraintValidator.concat(
-                WebTemplateValidationUtils.findInputWithSuffix(node, "magnitude")
-                        .map(input -> validateMagnitude(node.getAqlPath(), quantity, input))
-                        .orElse(List.of()),
-                WebTemplateValidationUtils.findInputWithSuffix(node, "unit")
-                        .map(input -> validateUnit(node.getAqlPath(), quantity, input))
-                        .orElse(List.of()));
-    }
+        CComplexObject definition = new CComplexObject();
 
-    private List<ConstraintViolation> validateMagnitude(String path, DvQuantity quantity, WebTemplateInput input) {
-        return PrimitiveConstraintValidator.validate(path, quantity.getMagnitude(), input);
+        WebTemplateValidationUtils.findInputWithSuffix(node, "magnitude").ifPresent(input -> {
+            CAttribute cMagnitude = new CAttribute("magnitude");
+            cMagnitude.addChild(CONSTRAINT_MAPPER.mapInput(input));
+            definition.addAttribute(cMagnitude);
+        });
+
+        WebTemplateValidationUtils.findInputWithSuffix(node, "unit").ifPresent(unitInput -> {
+            CAttribute cUnit = new CAttribute("unit");
+            cUnit.addChild(CONSTRAINT_MAPPER.mapTextInput(unitInput));
+            definition.addAttribute(cUnit);
+
+            WebTemplateValidationUtils.findInputValue(unitInput, quantity.getUnits())
+                    .ifPresent(unitValue -> {
+                        if (WebTemplateValidationUtils.hasValidationRange(unitValue)) {
+                            CAttribute cRange = new CAttribute("range");
+                            cRange.addChild(CONSTRAINT_MAPPER.mapRealInterval(
+                                    unitValue.getValidation().getRange()));
+                            definition.addAttribute(cRange);
+                        }
+
+                        if (WebTemplateValidationUtils.hasValidationPrecision(unitValue)
+                                && quantity.getPrecision() != null) {
+                            CAttribute cPrecision = new CAttribute("precision");
+                            cPrecision.addChild(CONSTRAINT_MAPPER.mapRealInterval(
+                                    unitValue.getValidation().getRange()));
+                            definition.addAttribute(cPrecision);
+                        }
+                    });
+        });
+
+        if (definition.getAttributes().isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        OperationalTemplate template = new OperationalTemplate();
+        template.setDefinition(definition);
+
+        List<RMObjectValidationMessage> messages = RM_VALIDATOR.get().validate(template, quantity);
+        if (messages.isEmpty()) {
+            return Collections.emptyList();
+        } else {
+            return messages.stream()
+                    .map(m -> new ConstraintViolation(node.getAqlPath() + '/' + m.getPath(), m.getMessage()))
+                    .toList();
+        }
     }
 
     private List<ConstraintViolation> validateUnit(String path, DvQuantity quantity, WebTemplateInput unitInput) {
