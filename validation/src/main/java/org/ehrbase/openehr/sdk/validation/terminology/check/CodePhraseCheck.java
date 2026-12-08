@@ -51,22 +51,21 @@ public class CodePhraseCheck implements TerminologyCheck<CodePhrase> {
             return null;
         }
 
-        TermCode term =
-                switch (terminologyContainer.container()) {
-                    case GROUP -> {
-                        SimpleTerminologyAccess terminologyAccess = SimpleTerminologyAccess.getInstance();
-                        TermCode t = terminologyAccess.getTermByOpenEHRGroup(
-                                terminologyContainer.id(), language, codePhrase.getCodeString());
-                        if (t == null && !terminologyAccess.supportsLanguage(language)) {
-                            t = terminologyAccess.getTermByOpenEHRGroup(
-                                    terminologyContainer.id(), ENGLISH, codePhrase.getCodeString());
-                        }
-                        yield t;
-                    }
-                    case CODESET -> // External codesets (ISO_639-1, ISO_3166-1...) are only loaded in en
-                        SimpleTerminologyAccess.getInstance()
-                                .getTerm(terminologyContainer.terminology(), codePhrase.getCodeString(), ENGLISH);
-                };
+        TermCode term = switch (terminologyContainer.container()) {
+            case GROUP -> {
+                SimpleTerminologyAccess terminologyAccess = SimpleTerminologyAccess.getInstance();
+                TermCode t = terminologyAccess.getTermByOpenEHRGroup(
+                        terminologyContainer.id(), language, codePhrase.getCodeString());
+                if (t == null && !terminologyAccess.supportsLanguage(language)) {
+                    t = terminologyAccess.getTermByOpenEHRGroup(
+                            terminologyContainer.id(), ENGLISH, codePhrase.getCodeString());
+                }
+                yield t;
+            }
+            case CODESET -> // External codesets (ISO_639-1, ISO_3166-1...) are only loaded in en
+                SimpleTerminologyAccess.getInstance()
+                        .getTerm(terminologyContainer.terminology(), codePhrase.getCodeString(), ENGLISH);
+        };
 
         if (term == null) {
             throw new IllegalArgumentException("supplied code string [" + codePhrase.getCodeString()

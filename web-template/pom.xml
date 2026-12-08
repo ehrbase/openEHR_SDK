@@ -31,10 +31,6 @@
     <artifactId>web-template</artifactId>
     <name>openEHR SDK ${project.artifactId}</name>
 
-    <properties>
-        <license-header.dir>../</license-header.dir>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>com.nedap.healthcare.archie</groupId>

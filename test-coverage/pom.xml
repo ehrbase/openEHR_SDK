@@ -14,10 +14,6 @@
     <artifactId>test-coverage</artifactId>
     <name>openEHR SDK ${project.artifactId}</name>
 
-    <properties>
-        <license-header.dir>../</license-header.dir>
-    </properties>
-
     <!-- MODULES TO INCLUDE INTO CODE-COVERAGE ANALISYS -->
     <dependencies>
         <dependency>
