@@ -104,14 +104,13 @@ public abstract class AbstractTemporalValidator<T extends RMObject & SingleValue
                 pattern.validities().entrySet()) {
             ChronoField field = entry.getKey().chronoField();
             boolean present = value.isSupported(field);
-            boolean valid =
-                    switch (entry.getValue()) {
-                        case MANDATORY -> present;
-                        case PROHIBITED -> !present;
-                        case MANDATORY_UTC -> present && value.getLong(field) == 0;
-                        case MANDATORY_HOURS -> present && value.getLong(field) % 3600 == 0;
-                        case OPTIONAL -> true;
-                    };
+            boolean valid = switch (entry.getValue()) {
+                case MANDATORY -> present;
+                case PROHIBITED -> !present;
+                case MANDATORY_UTC -> present && value.getLong(field) == 0;
+                case MANDATORY_HOURS -> present && value.getLong(field) % 3600 == 0;
+                case OPTIONAL -> true;
+            };
             if (!valid) {
                 return false;
             }

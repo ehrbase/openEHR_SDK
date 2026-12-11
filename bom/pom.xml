@@ -8,7 +8,7 @@
 
     <artifactId>bom</artifactId>
     <groupId>org.ehrbase.openehr.sdk</groupId>
-    <version>2.36.0</version>
+    <version>2.37.0</version>
     <packaging>pom</packaging>
 
     <name>openEHR SDK ${project.artifactId}</name>
@@ -42,6 +42,8 @@
 
         <antlr4.version>4.13.2</antlr4.version>
         <archie.version>3.13.0</archie.version>
+        <!-- keep kryo in sync with archie -->
+        <kryo.version>5.6.2</kryo.version>
         <assertj.version>3.27.7</assertj.version>
         <classgraph.version>4.8.184</classgraph.version>
         <commons-cli.version>1.11.0</commons-cli.version>
@@ -68,6 +70,8 @@
         <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
         <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
         <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+        <maven-spotless-maven-plugin.version>3.12.0</maven-spotless-maven-plugin.version>
+        <palantir-format.version>2.102.0</palantir-format.version>
         <jacoco.version>0.8.15</jacoco.version>
         <threeten-extra.version>1.10.0</threeten-extra.version>
         <jaxb-runtime.version>4.0.9</jaxb-runtime.version>
@@ -174,6 +178,11 @@
                 <groupId>com.nedap.healthcare.archie</groupId>
                 <artifactId>openehr-rm</artifactId>
                 <version>${archie.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.esotericsoftware.kryo</groupId>
+                <artifactId>kryo5</artifactId>
+                <version>${kryo.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.nedap.healthcare.archie</groupId>
@@ -363,7 +372,7 @@
                 <plugin>
                     <groupId>com.diffplug.spotless</groupId>
                     <artifactId>spotless-maven-plugin</artifactId>
-                    <version>3.7.0</version>
+                    <version>${maven-spotless-maven-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.antlr</groupId>

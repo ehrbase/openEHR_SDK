@@ -25,15 +25,11 @@
     <parent>
         <groupId>org.ehrbase.openehr.sdk</groupId>
         <artifactId>sdk-parent</artifactId>
-        <version>2.36.0</version>
+        <version>2.37.0</version>
     </parent>
 
     <artifactId>util</artifactId>
     <name>openEHR SDK ${project.artifactId}</name>
-
-    <properties>
-        <license-header.dir>../</license-header.dir>
-    </properties>
 
     <dependencies>
         <dependency>
@@ -52,6 +48,12 @@
             <groupId>com.nedap.healthcare.archie</groupId>
             <artifactId>openehr-rm</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>com.esotericsoftware.kryo</groupId>
+            <artifactId>kryo5</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
