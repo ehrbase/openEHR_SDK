@@ -8,7 +8,7 @@
 
     <artifactId>bom</artifactId>
     <groupId>org.ehrbase.openehr.sdk</groupId>
-    <version>2.37.0-SNAPSHOT</version>
+    <version>2.38.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>openEHR SDK ${project.artifactId}</name>
@@ -41,7 +41,9 @@
         <sdkSubmoduleBuild>false</sdkSubmoduleBuild>
 
         <antlr4.version>4.13.2</antlr4.version>
-        <archie.version>4.1.0</archie.version>
+      <archie.version>4.1.0</archie.version>
+        <!-- keep kryo in sync with archie -->
+        <kryo.version>5.6.2</kryo.version>
         <assertj.version>3.27.7</assertj.version>
         <classgraph.version>4.8.184</classgraph.version>
         <commons-cli.version>1.11.0</commons-cli.version>
@@ -182,6 +184,11 @@
                 <version>${archie.version}</version>
             </dependency>
             <dependency>
+                <groupId>com.esotericsoftware.kryo</groupId>
+                <artifactId>kryo5</artifactId>
+                <version>${kryo.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>com.nedap.healthcare.archie</groupId>
                 <artifactId>test-rm</artifactId>
                 <version>${archie.version}</version>
@@ -230,6 +237,11 @@
                 <groupId>javax.cache</groupId>
                 <artifactId>cache-api</artifactId>
                 <version>${javax-cache.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>javax.xml.bind</groupId>
+                <artifactId>jaxb-api</artifactId>
+                <version>${javax-jaxb.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.antlr</groupId>
