@@ -107,6 +107,7 @@ public class CanonicalJson implements RMDataFormat {
         MARSHAL_OM.setDefaultTyping(typeResolverBuilder);
     }
 
+    @SuppressWarnings("java:S1206") // Jackson value filter: only equals() is called
     private static class ExcludeEmptyCollectionsFilter {
         @Override
         // Return true to exclude
